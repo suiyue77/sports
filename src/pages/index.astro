@@ -1,10 +1,78 @@
 ---
 import Base from '../layouts/Base.astro';
-import {sports} from '../data/sports';
+import { sports } from '../data/sports';
 import SportArt from '../components/SportArt.astro';
 import ArticleList from '../components/ArticleList.astro';
-import {getCollection} from 'astro:content';
-const guides=await getCollection('guides');
-const featured=sports.map(s=>guides.find(g=>g.data.sport===s.id&&g.data.number===1)!).filter(Boolean);
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const featured = sports.flatMap(sport =>
+  guides.filter(guide => guide.data.sport === sport.id && guide.data.number === 1)
+);
+const paths = sports.map(sport => ({
+  sport,
+  count: guides.filter(guide => guide.data.sport === sport.id).length,
+}));
 ---
-<Base><section class="hero"><div class="hero-panel"><div><p class="eyebrow">THE FIELD GUIDE / 运动手册</p><h1>去运动，<br/>懂运动。</h1><p class="lead">从排球、健身到棒球。把规则、技术和训练经验整理成可以反复查阅的知识。</p><div class="hero-links">{sports.map(s=><a href={`/${s.id}/`}>{s.name} →</a>)}</div></div><div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 320 260" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="20" y="20" width="280" height="220" rx="2"/><path d="M160 20v220M20 130h280M90 20v220M230 20v220" opacity=".4"/><circle cx="160" cy="130" r="94"/><circle cx="160" cy="130" r="64"/><path d="M160 42L248 130l-88 88-88-88Z"/><circle cx="160" cy="130" r="8" fill="currentColor"/><path d="M20 20h20M20 20v20M300 240h-20M300 240v-20" stroke-width="4"/><path d="M160 65l0 130M95 130h130" stroke-dasharray="3 6"/></svg></div></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">01 / Explore</p><h2>三个运动，三条学习路径</h2></div><span class="note">从基础开始</span></div><div class="sport-grid">{sports.map(s=><a class="sport-card" href={`/${s.id}/`}><SportArt sport={s}/><span class="eyebrow">{s.number} / {s.en}</span><h3>{s.name}</h3><p class="desc">{s.description}</p><span class="text-link">进入栏目 →</span></a>)}</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">02 / Start here</p><h2>第一批入门指南</h2></div></div><ArticleList guides={featured}/></section></Base>
+<Base>
+  <section class="hero" aria-labelledby="sports-title">
+    <div class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">运动手册 <span>FIELD GUIDE</span></p>
+        <h1 id="sports-title">去运动，<br />懂运动。</h1>
+        <p class="lead">从排球、健身到棒球，查规则、学动作，也弄懂手里的装备。</p>
+        <div class="hero-links">
+          <a class="hero-action" href="#sports-catalog">选择运动 <span aria-hidden="true">↓</span></a>
+          <a class="hero-secondary" href="#first-guides">读入门指南 <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 400 280" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="20" y="20" width="360" height="240" rx="2" opacity=".78" />
+          <path d="M200 20v240M20 140h360M110 20v240M290 20v240M20 80h360M20 200h360" opacity=".27" />
+          <circle cx="200" cy="140" r="100" opacity=".78" />
+          <circle cx="200" cy="140" r="67" opacity=".55" />
+          <path d="M200 54l86 86-86 86-86-86Z" stroke-width="2" />
+          <path d="M200 54v172M114 140h172" stroke-dasharray="3 6" opacity=".75" />
+          <path d="M20 39V20h19m322 0h19v19m0 202v19h-19m-322 0H20v-19" stroke-width="3" />
+          <circle cx="200" cy="140" r="8" fill="currentColor" stroke="none" />
+          <circle cx="200" cy="54" r="5" fill="currentColor" />
+          <circle cx="286" cy="140" r="5" fill="currentColor" />
+          <circle cx="200" cy="226" r="5" fill="currentColor" />
+          <circle cx="114" cy="140" r="5" fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sports-catalog" aria-labelledby="sports-catalog-title">
+    <div class="section-head">
+      <h2 id="sports-catalog-title">选择你的运动</h2>
+    </div>
+    <ul class="sport-grid" role="list">
+      {paths.map(({ sport, count }) => (
+        <li>
+          <a class="sport-card" href={`/${sport.id}/`}>
+            <div class="sport-card-copy">
+              <p class="eyebrow">{sport.en} <span aria-hidden="true">/</span> {count} 篇指南</p>
+              <h3>{sport.name}</h3>
+              <p class="desc">{sport.description}</p>
+            </div>
+            <span class="sport-arrow" aria-hidden="true">↗</span>
+            <SportArt sport={sport} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" id="first-guides" aria-labelledby="first-guides-title">
+    <div class="section-head">
+      <div>
+        <h2 id="first-guides-title">从第一篇开始</h2>
+        <p class="note">每项运动各选一篇入门指南。</p>
+      </div>
+    </div>
+    <ArticleList guides={featured} />
+  </section>
+</Base>

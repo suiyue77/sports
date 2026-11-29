@@ -5,3 +5,9 @@
 **Executable owner:** [global.css](../../src/styles/global.css) and [shared layout](../../src/layouts/Base.astro). Change shared semantic roles there rather than creating a duplicate global token table. Preserve existing ordinary-page hierarchy, readable line length, native links, visible focus, contrast, and responsive behavior. Test desktop 1440×900 and mobile 440×956 CSS pixels (DPR3/touch), including the actual primary controls; a simulator is not a physical-phone test. The current light design is intentional; dark mode has not been independently qualified and is not a release claim.
 
 Read [Wish interpretation](../wish/DESIGN.md) before navigation/product changes. No approved aesthetic redesign is implied by this document.
+
+## 首页 · 运动选择与入门
+
+读者先决定运动，再进入规则、技巧或装备文章。深绿开篇保留运动场线稿，主操作定位到运动目录，入门推荐是次操作。目录将配图、指南数量和栏目说明放在同一个原生链接，手机上收成带缩略图的列表。三个栏目各有一个正文入口。指南区保留每项运动的首篇文章及原有来源。
+
+采用 [TopInspo 设计词汇](https://topinspo.design/vocabulary) 的动作层级、邻近和可点击区域原则。更新首页时对照 [Passport](../dev/WEBSITE_PASSPORT.md) 检查首屏主操作、目录链接、键盘焦点、手机溢出和后续文章路径。

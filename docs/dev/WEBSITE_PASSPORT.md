@@ -17,3 +17,5 @@ Compatibility URL: https://sports-two-xi.vercel.app/ remains attached to the sam
 | W09 Governance | [AGENTS](../../AGENTS.md), [Wish](../wish/README.md), [Dev](README.md), [Design](../design/README.md). |
 
 Freshness: the reader is a source-derived catalog, not a real-time status claim. Any future checked/updated claim needs its real source instant and visible PT/SGT display with supported precision. This map is an implementation contract, not a blanket compliance certification.
+
+首页改动验收采用 [首页 Design](../design/README.md#首页--运动选择与入门)。以同视口截图对照首屏动作与栏目密度，实际点按目录锚点和栏目链接，再用键盘确认可进入指南。独立记录浏览器、构建、Reader 与生产回读结果。

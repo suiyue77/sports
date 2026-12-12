@@ -12,4 +12,9 @@ assert.ok(llms.includes(j.home+'agent/') && llms.includes(j.home+'agent/site.jso
 for(const section of j.sections){assert.ok(section.title&&section.description&&section.url.startsWith(j.home));assert.ok(Array.isArray(section.items));for(const item of section.items){assert.ok(item.title&&item.description&&/^https:\/\//.test(item.url));}}
 assert.equal(j.sections.length,3);assert.ok(j.sections.every(s=>s.items.length>0));
 assert.ok(!/PRIVATE KEY|github_pat_|ghp_[A-Za-z0-9]{25,}/.test(JSON.stringify(j)));
+const home = fs.readFileSync(root+'index.html','utf8');
+assert.doesNotMatch(fs.readFileSync(root+'404.html','utf8'), /rel="canonical"/);
+assert.match(home, /rel="help" href="\/agent\/"/);
+assert.match(home, /type="application\/json" href="\/agent\/site.json"/);
+assert.match(home, /id="main" tabindex="-1"/);
 console.log('Reader HTML, JSON, llms.txt, source and boundaries PASS');
